@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#172f27"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="manifest" href="./dayflow.webmanifest"><link rel="apple-touch-icon" href="./icon-180.png"><title>Dayflow — Personal planner</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5f1;color:#202c27;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:14px}button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #82ac93;outline-offset:2px}.shell{display:grid;grid-template-columns:230px minmax(0,1fr);min-height:100vh}.side{background:#203b30;color:#e9f2e9;padding:30px 19px;display:flex;flex-direction:column;gap:28px}.brand{display:flex;align-items:center;gap:11px;font-size:25px;font-weight:750;letter-spacing:-1.2px}.logo{width:38px;height:38px;background:#c8e6a4;color:#203b30;display:grid;place-items:center;border-radius:12px;font-size:24px}.caption{font-size:10px;letter-spacing:1.6px;text-transform:uppercase;font-weight:750;color:#789083}.side .caption{color:#a3bbac}.nav{display:grid;gap:6px}.nav button{border:0;background:transparent;color:#c4d5c9;text-align:left;padding:12px 14px;border-radius:11px;display:flex;align-items:center;gap:12px;font-weight:550}.nav button.active,.nav button:hover{background:#355647;color:white}.icon{width:20px;height:20px;display:inline-grid;place-items:center;font-size:18px}.sidebottom{margin-top:auto;border-top:1px solid #476151;padding-top:20px;line-height:1.6;color:#c0d3c5;font-size:12px}.avatar{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#d4e7bb;color:#254032;font-weight:750}.main{padding:32px clamp(20px,4vw,64px) 50px;max-width:1600px;width:100%;margin:auto;align-self:start}.top{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:24px}.datebar{display:flex;align-items:center;gap:9px}.pill,.light,.primary,.arrow{border:1px solid #dce2d9;background:#fff;color:#263c30;border-radius:10px;padding:9px 13px;font-weight:600}.arrow{padding:7px 12px}.primary{background:#254c38;color:white;border-color:#254c38}.primary:hover{background:#356749}.hero{background:#dcebc7;border:1px solid #ccdfb5;border-radius:22px;padding:28px 30px;position:relative;overflow:hidden;margin-bottom:24px}.hero:after{content:"";position:absolute;right:-40px;top:-110px;width:250px;height:250px;border:32px solid #c5dca6;border-radius:50%;box-shadow:0 0 0 24px #d2e5b8;pointer-events:none}.hero>*{position:relative;z-index:1}.hero h1{font-size:clamp(30px,4vw,49px);letter-spacing:-2.2px;line-height:1.08;margin:10px 0}.hero p{font-size:16px;color:#466044;margin:0;max-width:75%}.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.stat{background:#f2f8e9;border:1px solid #cbdcb7;padding:8px 12px;border-radius:20px;font-weight:600;font-size:12px}.grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(250px,1fr);gap:20px;align-items:start}.stack{display:grid;gap:16px}.card{background:#fff;border:1px solid #dfe4dc;border-radius:18px;padding:21px;box-shadow:0 3px 12px #243d2810}.cardhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:15px}.card h2{font-size:21px;letter-spacing:-.65px;margin:0}.card h3{font-size:16px;margin:0 0 6px}.muted{color:#65756a;font-size:13px;line-height:1.5}.timeline{position:relative}.event{display:grid;grid-template-columns:57px 1fr;gap:12px;min-height:80px}.time{font-size:12px;font-weight:650;color:#66776b;padding-top:13px}.eventbody{border-left:4px solid var(--accent);background:var(--tint);border-radius:9px;padding:11px 12px;margin-bottom:9px;display:flex;justify-content:space-between;gap:8px;align-items:start}.eventname{font-weight:700;font-size:15px}.tag{display:inline-block;font-size:10px;font-weight:750;text-transform:uppercase;letter-spacing:.7px;color:#526458;margin-top:5px}.edit{border:0;background:transparent;color:#53675a;font-size:17px;padding:0 3px}.task{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid #edf0ea}.task:last-child{border:0}.task input{accent-color:#386449;width:18px;height:18px}.done{text-decoration:line-through;color:#78857b}.task span{flex:1}.smallbtn{border:0;background:#eaf1e5;color:#33513c;border-radius:9px;padding:8px 11px;font-weight:650}.assistant{background:#e9e4f5;border-color:#dcd3ed}.assistant .caption{color:#63577e}.assistant p{line-height:1.55;color:#514968}.travel{background:#e2edf5;border-color:#cedee9}.empty{padding:18px 0;color:#69776b}.field{display:grid;gap:6px;margin:12px 0}.field label{font-weight:650;font-size:13px}.field input,.field select,.input{width:100%;padding:10px;border:1px solid #d4ddd3;border-radius:9px;background:white;color:#26372d}.overlay{position:fixed;inset:0;background:#17251f70;display:grid;place-items:center;padding:16px;z-index:5}.modal{width:min(440px,100%);background:#fff;padding:23px;border-radius:19px;max-height:90vh;overflow:auto}.actions{display:flex;gap:8px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}.danger{color:#a33f38}.hidden{display:none!important}.widget{background:#244634;color:#edf5e8;border-radius:22px;padding:19px;max-width:320px;min-height:140px;display:grid;align-content:space-between;gap:13px}.widget .caption{color:#b8d0b9}.widget strong{font-size:21px}.section{display:grid;gap:16px}.row{display:flex;align-items:center;gap:9px}.row .input{flex:1;min-width:0}.notice{font-size:12px;color:#637467;line-height:1.5}.integration{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 0;border-bottom:1px solid #e6ebe3}.badge{background:#edf0ea;border-radius:20px;padding:5px 9px;font-size:11px;color:#57665a;white-space:nowrap} @media(max-width:850px){.shell{grid-template-columns:1fr}.side{padding:13px 17px;gap:12px}.brand{font-size:21px}.side .caption,.sidebottom{display:none}.nav{display:flex;overflow:auto;gap:4px}.nav button{white-space:nowrap;padding:9px 11px}.main{padding:20px}.grid{grid-template-columns:1fr 1fr}}@media(max-width:620px){.grid{grid-template-columns:1fr}.top{align-items:start;flex-wrap:wrap}.hero{padding:22px}.hero p{max-width:90%}.nav .icon{display:none}.main{padding:15px}.card{padding:16px}}
+</style><style>
+body{background:#f5f4ef;color:#25342c}.side{background:#172f27}.logo{background:#d3f09e}
+.hero{background:linear-gradient(115deg,#d8edba,#c5e4b1 52%,#a9d2b9);padding:32px;border:0;box-shadow:0 8px 24px #33552b12}
+.hero:after{width:220px;height:220px;right:3%;top:-75px;border:25px solid #ffffff42;box-shadow:0 0 0 20px #ffffff25}
+.hero h1{font-weight:800;letter-spacing:-2.5px}.card{border:1px solid #e3e4dc;box-shadow:0 5px 18px #26392b08;border-radius:22px}.primary{border-radius:14px;box-shadow:0 3px 8px #254c3825}.eventbody{border-radius:13px}
+.progressTrack{height:9px;background:#ffffff85;border-radius:20px;overflow:hidden;margin-top:9px}.progressFill{height:100%;background:#386746;border-radius:20px;transition:width .3s}.progressWrap{max-width:390px;margin-top:20px}.progressLabel{display:flex;justify-content:space-between;font-weight:700;font-size:12px;color:#34543b}
+.weekStrip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin:0 0 22px}.weekDay{border:1px solid #dfe4d9;background:#fff;border-radius:15px;padding:10px 3px;color:#536357;display:grid;gap:4px;justify-items:center}.weekDay strong{font-size:19px;color:#263b2d}.weekDay.selected{background:#254c38;color:white;border-color:#254c38}.weekDay.selected strong{color:white}.dot{width:6px;height:6px;border-radius:50%;background:#80a76c}.weekDay.selected .dot{background:#d1ef9b}
+.focusCard{background:linear-gradient(135deg,#253e35,#416652);color:#f0f7e9;border:0}.focusCard .caption,.focusCard .muted{color:#c3d8c7}.timer{font-size:42px;font-weight:750;letter-spacing:-2px;font-variant-numeric:tabular-nums;margin:9px 0}.focusCard .smallbtn{background:#d4eca8;color:#203829}.focusCard .light{background:transparent;border-color:#718a79;color:white}
+.quick{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}.quick button{border:1px solid #8ba682;background:#ffffff70;color:#294633;border-radius:12px;padding:9px 12px;font-weight:650}button{transition:background .15s,transform .15s}button:active{transform:scale(.97)}@media(prefers-reduced-motion:reduce){*{transition:none!important}}@media(max-width:620px){.hero{padding:22px}.weekStrip{gap:4px}.weekDay{border-radius:10px}}
+</style><style>
+.fab{position:fixed;right:22px;bottom:20px;z-index:3;background:#284d39;color:#fff;border:1px solid #6f9578;border-radius:30px;padding:13px 19px;box-shadow:0 5px 20px #1e392e45;font-weight:700}
+.result{border:1px solid #dcd5ea;background:#faf8ff;padding:14px;border-radius:13px;margin-top:10px;color:#302944}
+.result p{margin:5px 0 10px}.controls{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.controls button[aria-pressed=true]{background:#254c38;color:white}
+.previewArea{background:#d9e3df;border-radius:22px;padding:25px;display:grid;place-items:center;min-height:220px}
+.previewWidget{width:100%;border-radius:24px;padding:17px;display:grid;align-content:start;gap:10px;box-shadow:0 8px 18px #20392d22;overflow:hidden}
+.previewWidget.small{max-width:170px;min-height:170px}.previewWidget.medium{max-width:350px;min-height:170px}.previewWidget.large{max-width:350px;min-height:350px}
+.previewWidget.forest{background:#244634;color:#f0f7e9}.previewWidget.lavender{background:#e6def6;color:#36294c}.previewWidget.sunrise{background:#f6d9b2;color:#51381f}
+.previewWidget .caption{color:inherit;opacity:.75}.previewLine{border-top:1px solid currentColor;padding-top:7px;font-size:13px}.previewWidget strong{font-size:21px}
+@media(max-width:620px){.fab{right:12px;bottom:12px;padding:11px 14px}.main{padding-bottom:75px}}
+</style><style>
+.brandMark svg,.logo svg{width:26px;height:26px}.logo img,.brandMark img{width:100%;height:100%;object-fit:contain;border-radius:10px}
+.chatPanel{max-width:850px;margin:auto}.chatLog{display:grid;gap:12px;min-height:200px;max-height:50vh;overflow:auto;padding:10px 0}.bubble{padding:13px 16px;border-radius:16px;max-width:85%;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5}.bubble.user{justify-self:end;background:#dcebc7}.bubble.bot{justify-self:start;background:#eee9f8}.chatInput{width:100%;min-height:65px;resize:vertical;border:1px solid #cfd9ce;border-radius:13px;padding:12px;font:inherit}.brandMark{width:52px;height:52px;display:grid;place-items:center;border-radius:14px}.logoChoice{display:grid;justify-items:center;gap:7px;background:white;border:1px solid #dce3d9;border-radius:14px;padding:12px}.logoChoice[aria-pressed=true]{border:2px solid #386449;background:#eef5e7}.logoChoices{display:flex;gap:12px;flex-wrap:wrap;margin:15px 0}.colorPick{width:50px;height:36px;border:1px solid #dce3d9;border-radius:8px;background:white}
+</style><style>.bubble.bot{white-space:normal}.bubble p{margin:0 0 .7em}.bubble p:last-child{margin-bottom:0}.bubble h3{margin:1em 0 .4em;font-size:1.1em}.bubble ul,.bubble ol{padding-left:1.5em;margin:.5em 0}.bubble pre{white-space:pre-wrap;background:#ddd8eb;padding:10px;border-radius:8px}.bubble code{font-family:monospace}.bubble hr{border:0;border-top:1px solid #cfc8df}</style><link rel="stylesheet" href="./dayflow-mobile.css"><style>
+.profileButton,.mobileProfile{border:0;background:transparent;color:inherit;cursor:pointer;text-align:left}
+.profileButton{display:flex;align-items:center;gap:10px;width:100%;padding:4px;border-radius:12px}
+.profileButton:hover,.mobileProfile:hover{background:#ffffff15}
+.profileButton .avatar{flex-shrink:0}.profileButton span:last-child{min-width:0;overflow-wrap:anywhere}
+.mobileProfile{display:none}
+.profileDialog{border:1px solid #dbe5d8;border-radius:26px;padding:28px;width:min(420px,calc(100% - 28px));color:#26392e;background:#fff;box-shadow:0 20px 65px #172f2733}
+.profileDialog[open]{animation:welcomeIn .28s ease both}
+.profileDialog::backdrop{background:#172f2770;animation:backdropIn .25s ease both}
+.profileDialog.closing{animation:welcomeOut .2s ease both}
+.profileDialog h2{font-size:29px;letter-spacing:-1px;margin:8px 0}
+.welcomeMark{display:grid;place-items:center;width:48px;height:48px;border-radius:16px;background:#d3f09e;color:#203b30;font-size:30px;margin-bottom:18px}
+.main{animation:pageIn .3s ease both}
+@keyframes welcomeIn{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes welcomeOut{to{opacity:0;transform:translateY(8px) scale(.98)}}
+@keyframes backdropIn{from{opacity:0}to{opacity:1}}
+@keyframes pageIn{from{opacity:.65;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:850px){.side{position:relative}.mobileProfile{display:block;position:absolute;right:14px;top:14px;max-width:42%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border-radius:12px;padding:7px 10px;background:#355647;color:#e9f2e9;font-weight:650}}
+@media(prefers-reduced-motion:reduce){.main,.profileDialog,.profileDialog::backdrop{animation:none!important}}
+</style><style>
+@media(min-width:851px){
+  .side{position:sticky;top:0;align-self:start;height:100vh;height:100dvh;overflow-y:auto}
+  .side>div:nth-child(2){min-height:0}
+  .sidebottom{margin-top:auto;flex-shrink:0}
+}
+@media(max-width:850px){
+  .side{position:sticky;top:0;z-index:3}
+}
+</style><style>
+.calGrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.calWeek{font-size:11px;text-align:center;color:#65756a;font-weight:700;padding:7px 0}
+.calCell{min-height:74px;border:1px solid #e0e6dc;background:#f8faf6;color:#263c30;border-radius:12px;text-align:left;padding:8px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.calCell.out{opacity:.5}.calCell.selected{background:#dcebc7;border-color:#73966b}.calCell.isToday b{text-decoration:underline;text-underline-offset:3px}
+.calDots{display:flex;gap:3px;flex-wrap:wrap}.calDots i{width:7px;height:7px;border-radius:50%}
+.calCell small{font-size:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;width:100%}
+.field textarea{font:inherit;width:100%;padding:10px;border:1px solid #d4ddd3;border-radius:9px;resize:vertical}
+@media(max-width:620px){.calCell{min-height:48px;padding:6px;border-radius:8px}.calCell small{display:none}.calGrid{gap:3px}}
+</style><style>
+.routeVisual{margin:16px 0;padding:14px;background:#fff;border:1px solid #dfe5dd;border-radius:14px}
+.routeVisual .caption{margin-bottom:12px}.routeTrack{display:grid;gap:0}
+.routeNode{position:relative;padding:0 0 14px 32px;min-height:36px;overflow-wrap:anywhere}
+.routeNode:before{content:"";position:absolute;left:8px;top:9px;bottom:-9px;width:4px;background:var(--line,#a4b3a5);border-radius:4px}
+.routeNode:after{content:"";position:absolute;left:2px;top:3px;width:16px;height:16px;border-radius:50%;background:white;border:4px solid var(--line,#819383)}
+.routeNode.endpoint:after{background:#284d39;border-color:#284d39}.routeNode.last:before{display:none}.routeNode.last{padding-bottom:0}
+.routeNode.walk:before{background:repeating-linear-gradient(to bottom,#9aa99e 0 5px,transparent 5px 9px);width:3px}
+.routeNode b{display:block}.routeNode .muted{font-size:12px}
+.routeLeg{margin:0 0 12px 6px;padding:8px 10px;border-left:5px solid var(--line,#819383);border-radius:5px 11px 11px 5px;background:#f2f5f0}
+.routeLeg strong{display:inline-block;background:var(--line,#819383);color:white;padding:3px 8px;border-radius:8px;font-size:12px}
+.routeLeg p{margin:5px 0 0}.routeInstructions summary{cursor:pointer;font-weight:650}
+</style><script>
+async function dayflowApi(path, options) {
+  if(path === '/api/status') return new Response(JSON.stringify({configured:false,provider:'hosted',journeysConfigured:false,journeyRevision:2}),{headers:{'Content-Type':'application/json'}});
+  return new Response(JSON.stringify({error:'This feature needs a connected Dayflow service.'}),{status:503,headers:{'Content-Type':'application/json'}});
+}
+</script>
+</head><body>
+<div class="shell"><aside class="side"><div class="brand"><div class="logo" id="brandLogo"></div>Dayflow</div><div><div class="caption" style="padding:0 12px 10px">Workspace</div><nav class="nav" id="nav"></nav></div><div class="sidebottom"><button class="profileButton" data-profile><span class="avatar" id="profileAvatar">D</span><span><b id="profileName">Guest</b><br><small>Change name</small></span></button></div><button class="mobileProfile" data-profile id="mobileProfile">Guest</button></aside>
+<main class="main"><div class="top"><div class="datebar"><button class="arrow" id="prev" aria-label="Previous day">‹</button><button class="arrow" id="next" aria-label="Next day">›</button><button class="light" id="today">Today</button><b id="dateLabel"></b></div><button class="primary" id="add">＋ Add event</button></div><div id="content"></div></main></div>
+<button class="fab" id="globalAI">✦ Planner</button>
+<dialog id="profileDialog" class="profileDialog" aria-labelledby="profileTitle">
+  <form id="profileForm">
+    <div class="welcomeMark" aria-hidden="true">◷</div>
+    <div class="caption">Your Dayflow space</div>
+    <h2 id="profileTitle">Welcome to Dayflow</h2>
+    <p class="muted">What name would you like us to show?</p>
+    <div class="field"><label for="profileInput">Your name</label><input id="profileInput" maxlength="40" required autocomplete="given-name" placeholder="Enter your name"></div>
+    <div class="actions"><button type="button" class="light" id="skipProfile">Skip</button><button class="primary">Continue</button></div>
+    <p class="notice">Your name is saved on this device.</p>
+  </form>
+</dialog>
+<nav class="mobileNav" id="mobileNav" aria-label="Phone navigation"></nav><div class="mobileMore" id="mobileMore"></div>
+<div id="overlay" class="overlay hidden"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="cardhead"><h2 id="modalTitle">Add event</h2><button class="light" id="close" aria-label="Close">×</button></div><form id="form"><div class="field"><label for="name">Title</label><input id="name" required maxlength="80"></div><div class="field"><label for="kind">Category</label><select id="kind"><option>School</option><option>Revision</option><option>Commute</option><option>Meeting</option><option>Personal</option></select></div><div class="field"><label for="eventDate">Date</label><input type="date" id="eventDate" required></div><label class="task"><input type="checkbox" id="allDay"> All-day event</label><div class="field"><label for="endDate">End date</label><input type="date" id="endDate" required></div><div id="eventTimes" class="row"><div class="field" style="flex:1"><label for="start">Start</label><input id="start" type="time" required></div><div class="field" style="flex:1"><label for="end">End</label><input id="end" type="time" required></div></div><div class="field"><label for="repeat">Repeat</label><select id="repeat"><option value="none">Does not repeat</option><option value="weekdays">Weekdays</option><option value="weekly">Weekly</option><option value="daily">Daily</option><option value="monthly">Monthly</option></select></div><div class="field"><label for="eventLocation">Location (optional)</label><input id="eventLocation" maxlength="160" placeholder="Add a place"></div><div class="field"><label for="eventNotes">Notes (optional)</label><textarea id="eventNotes" rows="3" maxlength="2000" placeholder="Add details"></textarea></div><p id="error" class="danger" role="alert"></p><div class="actions"><button type="button" class="light danger hidden" id="remove">Delete</button><button type="button" class="light" id="cancel">Cancel</button><button class="primary" type="submit">Save event</button></div></form></div></div>
+<script>
+const $=id=>document.getElementById(id);
+const key=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+const parse=s=>new Date(s+'T12:00:00');
+const shift=(s,n)=>{let d=parse(s);d.setDate(d.getDate()+n);return key(d)};
+const now=()=>key(new Date());
+let day=now(), tab='Today', editing=null;
+const seed=()=>({events:[['07:30','08:10','Commute to school','Commute'],['08:30','09:30','Mathematics','School'],['09:40','10:40','English','School'],['11:00','12:00','Science','School'],['15:15','15:55','Commute home','Commute'],['16:30','17:15','Maths revision','Revision'],['18:00','18:30','Project check-in','Meeting']].map((a,i)=>({id:'demo'+i,start:a[0],end:a[1],name:a[2],kind:a[3],date:now(),repeat:'none'})),tasks:[{id:'t1',name:'Finish homework',done:false,date:now()},{id:'t2',name:'Pack school bag',done:false,date:now()},{id:'t3',name:'Review revision notes',done:false,date:now()}]});
+let data;try{data=JSON.parse(localStorage.getItem('dayflow-pages-v1'))||seed()}catch{data=seed()}
+const save=()=>{
+ try{localStorage.setItem('dayflow-pages-v1',JSON.stringify(data));return true}
+ catch{
+  let notice=$('saveNotice')||document.createElement('div');notice.id='saveNotice';notice.setAttribute('role','alert');
+  notice.textContent='Dayflow could not save on this device. Download a backup from Connections before closing the page.';
+  notice.style.cssText='position:fixed;bottom:12px;left:12px;right:12px;z-index:20;background:#fff1dc;color:#673b17;padding:14px;border-radius:12px;box-shadow:0 3px 12px #0002';
+  if(!notice.isConnected)document.body.appendChild(notice);return false;
+ }
+};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const colors={School:['#6a8cbe','#edf3fc'],Revision:['#9273b8','#f2edfa'],Commute:['#c39850','#fbf2df'],Meeting:['#56917c','#e8f4ee'],Personal:['#bd7994','#faedf2']};
+function occurs(e,d){
+  if(!e.date||d<e.date)return false;
+  let span=e.endDate?Math.max(0,Math.round((parse(e.endDate)-parse(e.date))/86400000)):0;
+  let diff=Math.round((parse(d)-parse(e.date))/86400000);
+  if(e.repeat==='daily')return true;
+  if(e.repeat==='weekly')return diff%7<=span;
+  if(e.repeat==='weekdays'){
+    for(let back=0;back<=Math.min(span,diff,6);back++){
+      if(![0,6].includes(parse(shift(d,-back)).getDay()))return true;
+    }
+    return diff<=span;
+  }
+  if(e.repeat==='monthly'){
+    let base=parse(e.date),cur=parse(d),months=(cur.getFullYear()-base.getFullYear())*12+cur.getMonth()-base.getMonth();
+    for(let m=Math.max(0,months-2);m<=months;m++){
+      let first=new Date(base.getFullYear(),base.getMonth()+m,1,12),last=new Date(first.getFullYear(),first.getMonth()+1,0,12).getDate();
+      first.setDate(Math.min(base.getDate(),last));
+      let delta=Math.round((cur-first)/86400000);
+      if(delta>=0&&delta<=span)return true;
+    }
+    return false;
+  }
+  return diff<=span;
+}
+function busyWindow(e,d){
+ if(e.allDay)return {start:'00:00',end:'23:59'};
+ if(e.endDate&&e.endDate>e.date){
+  if(e.repeat&&e.repeat!=='none')return {start:'00:00',end:'23:59'};
+  return {start:d===e.date?e.start:'00:00',end:d===e.endDate?e.end:'23:59'};
+ }
+ return {start:e.start,end:e.end};
+}
+const events=()=>data.events.filter(e=>occurs(e,day)).sort((a,b)=>busyWindow(a,day).start.localeCompare(busyWindow(b,day).start));
+const tasks=()=>data.tasks.filter(t=>t.date===day);
+const fmt=s=>parse(s).toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});
+const navs=[['Today','◷'],['Timetable','▦'],['Calendar','▦'],['Tasks','☑'],['Journeys','↗'],['Assistant','✦'],['Planner','◷'],['Connections','▤'],['Widget','▣']];
+
+let moreOpen=false;
+let installPrompt=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e});
+document.addEventListener('click',async e=>{
+  if(e.target.closest('#installPhone')){
+    if(installPrompt){await installPrompt.prompt();installPrompt=null}
+    else alert('Use your browser’s install option, or on iPhone and iPad use Share → Add to Home Screen.');
+  }
+});
+function phoneGuide(){
+  return '<section class="card" style="margin-top:16px"><div class="caption">Mobile app</div><h2>Use Dayflow on your phone</h2><p>Install Dayflow from your browser on a phone, tablet or computer.</p><p><b>iPhone</b> · In Safari, tap Share, then Add to Home Screen.</p><p><b>Computer</b> · In Chrome or Edge, use the install icon in the address bar or the browser menu.</p><p><b>Android</b> · In Chrome, open the browser menu and choose Install app or Add to Home screen.</p><button class="smallbtn" id="installPhone">Install Dayflow</button><p class="notice">Plans are saved on this device. AI and live directions require a connected Dayflow service.</p></section>';
+}
+function renderMobile(){
+  let primary=['Today','Calendar','Assistant','Tasks'];
+  let button=([n,icon])=>'<button data-tab="'+n+'" class="'+(tab===n?'active':'')+'"><span class="icon">'+icon+'</span>'+n+'</button>';
+  $('mobileNav').innerHTML=primary.map(n=>button(navs.find(x=>x[0]===n))).join('')+'<button id="moreNav" aria-expanded="'+moreOpen+'" class="'+(!primary.includes(tab)?'active':'')+'"><span class="icon">•••</span>More</button>';
+  $('mobileMore').innerHTML=navs.filter(x=>!primary.includes(x[0])).map(([n,icon])=>'<button data-tab="'+n+'">'+icon+' '+n+'</button>').join('');
+  $('mobileMore').classList.toggle('open',moreOpen);
+}
+document.addEventListener('click',e=>{
+  let b=e.target.closest('button');if(b?.id==='moreNav'){moreOpen=!moreOpen;renderMobile()}
+  else if(b?.dataset.tab&&moreOpen){moreOpen=false;renderMobile()}
+});
+
+let profileEditing=false;
+function updateProfile(){
+  let name=data.profileName||'Guest';
+  $('profileName').textContent=name;
+  $('profileAvatar').textContent=Array.from(name)[0].toLocaleUpperCase();
+  $('mobileProfile').textContent=name;
+}
+function showProfile(edit=false){
+  profileEditing=edit;
+  $('profileTitle').textContent=edit?'Change your name':'Welcome to Dayflow';
+  $('profileInput').value=data.profileName||'';
+  $('skipProfile').textContent=edit?'Cancel':'Skip';
+  let dialog=$('profileDialog');
+  dialog.classList.remove('closing');
+  if(!dialog.open)dialog.showModal();
+  $('profileInput').focus();
+}
+function closeProfile(){
+  let dialog=$('profileDialog');
+  data.profileSeen=true;save();
+  dialog.classList.add('closing');
+  setTimeout(()=>{dialog.close();dialog.classList.remove('closing');render()},200);
+}
+document.addEventListener('click',e=>{
+  if(e.target.closest('[data-profile]'))showProfile(true);
+  if(e.target.closest('#skipProfile'))closeProfile();
+});
+$('profileForm').onsubmit=e=>{
+  e.preventDefault();let name=$('profileInput').value.trim();
+  if(!name){$('profileInput').setCustomValidity('Enter a name.');$('profileInput').reportValidity();return}
+  data.profileName=name;closeProfile();
+};
+$('profileInput').oninput=()=>$('profileInput').setCustomValidity('');
+$('profileDialog').addEventListener('cancel',e=>{e.preventDefault();closeProfile()});
+function render(){
+renderMobile();updateProfile();
+$('nav').innerHTML=navs.map(([n,i])=>'<button data-tab="'+n+'" class="'+(tab===n?'active':'')+'"><span class="icon">'+i+'</span>'+n+'</button>').join('');
+$('dateLabel').textContent=fmt(day);updateBrand();
+ $('content').innerHTML=(tab==='Today'?dashboard():tab==='Timetable'?timeline(true):tab==='Calendar'?calendarView():tab==='Tasks'?taskcard(true):tab==='Journeys'?journeys():tab==='Assistant'?chat():tab==='Planner'?assistant(true):tab==='Connections'?connections():widget())+(tab==='Planner'?generator():tab==='Connections'?backupPanel()+phoneGuide():'');
+ if(tab==='Journeys')checkJourneySetup();
+}
+function calendarView(){
+  let chosen=parse(day),first=new Date(chosen.getFullYear(),chosen.getMonth(),1,12),offset=(first.getDay()+6)%7;
+  let gridStart=shift(key(first),-offset);
+  let month=chosen.toLocaleDateString(undefined,{month:'long',year:'numeric'});
+  let cells=Array.from({length:42},(_,i)=>{
+    let d=shift(gridStart,i),dt=parse(d),items=data.events.filter(e=>occurs(e,d));
+    return '<button class="calCell '+(dt.getMonth()!==chosen.getMonth()?'out ':'')+(d===day?'selected ':'')+(d===now()?'isToday':'')+'" data-day="'+d+'" aria-label="'+esc(fmt(d))+'" aria-pressed="'+(d===day)+'"><b>'+dt.getDate()+'</b><span class="calDots">'+items.slice(0,5).map(e=>'<i style="background:'+(colors[e.kind]||colors.Personal)[0]+'"></i>').join('')+'</span>'+(items.length?'<small>'+esc(items[0].name)+'</small>':'')+'</button>';
+  }).join('');
+  return '<div class="section"><section class="card"><div class="caption">Your calendar</div><div class="cardhead"><h2>'+esc(month)+'</h2><div class="row"><button class="arrow" data-month="-1" aria-label="Previous month">‹</button><button class="arrow" data-month="1" aria-label="Next month">›</button></div></div><div class="calGrid">'+['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(x=>'<div class="calWeek">'+x+'</div>').join('')+cells+'</div></section>'+timeline()+'<button class="primary" data-add>＋ Add event</button></div>';
+}
+function moveMonth(n){
+  let d=parse(day),target=new Date(d.getFullYear(),d.getMonth()+n,1,12);
+  let last=new Date(target.getFullYear(),target.getMonth()+1,0,12).getDate();
+  target.setDate(Math.min(d.getDate(),last));day=key(target);render();
+}
+function nearbyScheduledDay(direction){
+ let candidates=data.events.flatMap(e=>[e.date,e.endDate].filter(Boolean));
+ for(let i=1;i<=14;i++)candidates.push(shift(day,direction*i));
+ return [...new Set(candidates)].filter(d=>(direction<0?d<day:d>day)&&data.events.some(e=>occurs(e,d)))
+  .sort((a,b)=>direction<0?b.localeCompare(a):a.localeCompare(b))[0];
+}
+function emptyTimeline(){
+ let previous=nearbyScheduledDay(-1),next=nearbyScheduledDay(1);
+ return '<div class="empty">No events saved for this day.'+
+  (previous?'<div style="margin-top:10px"><button class="smallbtn" data-day="'+previous+'">Previous scheduled day · '+esc(fmt(previous))+'</button></div>':'')+
+  (next?'<div style="margin-top:10px"><button class="smallbtn" data-day="'+next+'">Next scheduled day · '+esc(fmt(next))+'</button></div>':'')+
+  '<div style="margin-top:10px"><button class="light" data-add>＋ Add event</button></div></div>';
+}
+function timeline(full=false){
+ let es=events();return '<section class="card"><div class="cardhead"><div><div class="caption">'+(tab==='Calendar'?esc(fmt(day)):'Schedule')+'</div><h2>'+(full?'Timetable':tab==='Calendar'?'Events for this day':'Day timetable')+'</h2></div><span class="badge">'+es.length+' events</span></div><div class="timeline">'+(es.length?es.map(e=>{
+ let [a,b]=colors[e.kind]||colors.Personal;
+ return '<div class="event"><div class="time">'+(e.allDay?'All day':esc(e.start))+'</div><div class="eventbody" style="--accent:'+a+';--tint:'+b+'"><div><div class="eventname">'+esc(e.name)+'</div><div class="tag">'+esc(e.kind)+(e.allDay?' · All day':' · until '+esc(e.end))+'</div>'+(e.location?'<div class="muted">⌖ '+esc(e.location)+'</div>':'')+(e.notes?'<div class="muted" style="white-space:pre-wrap">'+esc(e.notes)+'</div>':'')+'</div><button class="edit" data-edit="'+esc(e.id)+'" aria-label="Edit event">✎</button></div></div>';
+ }).join(''):emptyTimeline())+'</div>'+(full?'<button class="smallbtn" data-add>＋ Add timetable entry</button>':'')+'</section>'
+}
+function taskcard(full=false){let ts=tasks();return '<section class="card"><div class="cardhead"><div><div class="caption">Checklist</div><h2>'+(full?'Tasks':'To do')+'</h2></div><span class="badge">'+ts.filter(t=>t.done).length+'/'+ts.length+'</span></div>'+ts.map(t=>'<label class="task"><input type="checkbox" data-task="'+t.id+'" '+(t.done?'checked':'')+'><span class="'+(t.done?'done':'')+'">'+esc(t.name)+'</span>'+(full?'<button type="button" class="edit" data-delete-task="'+t.id+'" aria-label="Delete task">×</button>':'')+'</label>').join('')+(ts.length?'':'<div class="empty">No tasks for this day.</div>')+'<form id="taskForm" class="row" style="margin-top:12px"><input class="input" id="taskName" placeholder="Add a task" required maxlength="80"><button class="smallbtn">＋</button></form></section>'}
+
+const marks={
+Orbit:'<circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M12 6v6l4 2" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>',
+Spark:'<path d="M12 1l2.8 7.8L23 12l-8.2 3.2L12 23l-3-7.8L1 12l8-3.2z" fill="currentColor"/>',
+Wave:'<path d="M2 9c4-7 7 7 11 0s7-3 9 0M2 15c4-7 7 7 11 0s7-3 9 0" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/>',
+Blocks:'<rect x="3" y="3" width="8" height="8" rx="2" fill="currentColor"/><rect x="13" y="3" width="8" height="8" rx="2" fill="currentColor"/><rect x="3" y="13" width="8" height="8" rx="2" fill="currentColor"/><rect x="13" y="13" width="8" height="8" rx="2" fill="currentColor"/>'
+};
+data.brand??={mark:'Orbit',color:'#d3f09e',ink:'#203b30'};
+function markHTML(mark){return mark==='Upload'&&data.brand.image?'<img alt="" src="'+esc(data.brand.image)+'">':'<svg viewBox="0 0 24 24" aria-hidden="true">'+(marks[mark]||marks.Orbit)+'</svg>'}
+function updateBrand(){let el=$('brandLogo');if(!el)return;el.innerHTML=markHTML(data.brand.mark);el.style.background=data.brand.color;el.style.color=data.brand.ink}
+let messages=[];
+
+function finalAnswer(raw){
+  let text=String(raw);
+  // Local models sometimes escape the closing tag or omit the opening tag.
+  let normalized=text.replace(/\\\//g,'/').replace(/&lt;/gi,'<').replace(/&gt;/gi,'>');
+  let end=normalized.toLowerCase().lastIndexOf('</think>');
+  if(end>=0) return normalized.slice(end+8).trim().replace(/^\\+\s*/,'');
+  if(normalized.toLowerCase().includes('<think>')) return 'The model has not finished its answer. Please try again.';
+  return text;
+}
+function formatAnswer(raw){
+  raw=finalAnswer(raw);
+  let text=String(raw).replace(/\\([*#_|>])/g,'$1').replace(/\\n/g,'\n');
+  const inline=t=>esc(t).replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>').replace(/\x60([^\x60]+)\x60/g,'<code>$1</code>');
+  let lines=text.split('\n'),html='',list='',code=false;
+  const close=()=>{if(list){html+='</'+list+'>';list=''}};
+  for(let line of lines){
+    let t=line.trim();
+    if(t.startsWith('\x60\x60\x60')){close();html+=code?'</code></pre>':'<pre><code>';code=!code;continue}
+    if(code){html+=esc(line)+'\n';continue}
+    if(!t){close();continue}
+    let h=t.match(/^#{1,6}\s+(.+)$/),li=t.match(/^[-*]\s+(.+)$/),num=t.match(/^\d+\.\s+(.+)$/);
+    if(h){close();html+='<h3>'+inline(h[1])+'</h3>'}
+    else if(li||num){let tag=li?'ul':'ol';if(list!==tag){close();html+='<'+tag+'>';list=tag}html+='<li>'+inline((li||num)[1])+'</li>'}
+    else if(/^[-*_]{3,}$/.test(t)){close();html+='<hr>'}
+    else{close();html+='<p>'+inline(t)+'</p>'}
+  }
+  close();if(code)html+='</code></pre>';return html;
+}
+function chat(){return '<section class="card chatPanel"><div class="caption">✦ Dayflow assistant</div><h2>Ask anything</h2><p class="muted">A space for questions, explanations, brainstorming and study help.</p><div class="notice"><span id="aiStatus">'+esc(aiStatusText)+'</span> <button class="smallbtn" type="button" id="retryAI">Check connection</button></div><div class="chatLog" id="chatLog">'+(messages.length?messages.map(m=>'<div class="bubble '+(m.role==='user'?'user':'bot')+'">'+(m.role==='assistant'?formatAnswer(m.text):esc(m.text))+(m.files?.length?'<div class="notice">'+m.files.map(esc).join(' · ')+'</div>':'')+'</div>').join(''):'<div class="bubble bot">What would you like to explore today?</div>')+(chatBusy?'<div class="bubble bot" role="status">Thinking…</div>':'')+'</div>'+(chatError?'<p class="danger" role="alert">'+esc(chatError)+'</p>':'')+'<form id="chatForm"><textarea class="chatInput" id="chatInput" placeholder="Ask a question…" maxlength="4000" '+(chatBusy?'disabled':'')+'>'+esc(chatDraft)+'</textarea><div class="row"><label class="light" style="cursor:pointer">＋ Attach files<input id="chatFiles" type="file" multiple accept=".png,.jpg,.jpeg,.webp,.txt,.md,.csv,.json,.pdf,.docx" hidden '+(chatBusy?'disabled':'')+'></label></div><div id="attachmentList">'+attachmentList()+'</div><p class="notice">Up to 3 files, 3 MB each. Pictures need the qwen3-vl:4b model. PDF and Word need the document tools installed.</p><div class="actions"><button class="light" type="button" id="clearChat" '+(chatBusy?'disabled':'')+'>Clear chat</button><button class="primary" '+(chatBusy?'disabled':'')+'>'+(chatBusy?'Thinking…':'Send')+'</button></div></form><p class="notice">Your chat is separate from your timetable. Clearing chat removes the visible conversation.</p></section>'}
+
+function assistant(full=false){return '<section class="card assistant"><div class="caption">✦ Planning assistant</div><h2 style="margin-top:7px">'+(full?'Plan across your week':'Weekly guidance')+'</h2><p>Find available study time and review schedule conflicts.</p>'+(full?'<div class="field"><label for="planStart">Start date</label><input type="date" id="planStart" value="'+day+'"></div><div class="field"><label for="planLength">Study session</label><select id="planLength"><option value="30">30 minutes</option><option value="45">45 minutes</option><option value="60">60 minutes</option></select></div>':'')+'<button class="smallbtn" id="suggest">Find suggestions</button><div id="advice"></div>'+(full?'<p class="notice">Suggestions use your saved timetable and fixed rules. They cannot verify external commitments or guarantee the best decision.</p>':'')+'</section>'}
+
+
+let proposed=[],planState={draft:null,busy:false,markup:''};
+function generator(){
+ let d=planState.draft||{goals:'',date:day,days:7,start:'16:00',end:'20:00',include:false};
+ return '<section class="card" style="margin-top:18px"><div class="caption">✦ AI timetable generator</div><h2>Build a timetable</h2><p class="muted">Describe your goals and choose when you are free. Review the proposed events before adding them.</p>'+
+ '<form id="generateForm"><fieldset style="display:contents" '+(planState.busy?'disabled':'')+'>'+
+ '<div class="field"><label for="goals">Goals and preferences</label><textarea class="chatInput" id="goals" required maxlength="3000" placeholder="For example, revise maths for 3 hours this week.">'+esc(d.goals)+'</textarea></div>'+
+ '<div class="row"><div class="field" style="flex:1"><label for="genDate">Start date</label><input type="date" id="genDate" required value="'+esc(d.date)+'"></div>'+
+ '<div class="field" style="flex:1"><label for="genDays">Days</label><select id="genDays">'+[1,2,3,4,5,6,7].map(n=>'<option '+(n===d.days?'selected':'')+'>'+n+'</option>').join('')+'</select></div></div>'+
+ '<div class="row"><div class="field" style="flex:1"><label for="genStart">Available from</label><input type="time" id="genStart" required value="'+esc(d.start)+'"></div>'+
+ '<div class="field" style="flex:1"><label for="genEnd">Available until</label><input type="time" id="genEnd" required value="'+esc(d.end)+'"></div></div>'+
+ '<label class="task"><input type="checkbox" id="includeSchedule" '+(d.include?'checked':'')+'> Include existing events for these dates in the AI request</label>'+
+ '<p class="notice">When enabled, event titles, categories and times are included in the AI request.</p></fieldset>'+
+ '<button class="primary" id="generateButton" '+(planState.busy?'disabled':'')+'>'+(planState.busy?'Generating…':'Generate timetable')+'</button></form>'+
+ '<div id="planResult" aria-live="polite">'+planState.markup+'</div></section>';
+}
+function readPlanDraft(){
+ return {goals:$('goals').value,date:$('genDate').value,days:Number($('genDays').value),
+  start:$('genStart').value,end:$('genEnd').value,include:$('includeSchedule').checked};
+}
+function publishPlan(markup){
+ planState.markup=markup;
+ if(tab==='Planner'&&$('planResult'))$('planResult').innerHTML=markup;
+}
+document.addEventListener('input',e=>{
+ if(!e.target.closest('#generateForm')||planState.busy)return;
+ planState.draft=readPlanDraft();
+ if(planState.markup){proposed=[];publishPlan('')}
+});
+document.addEventListener('submit',async e=>{
+ if(e.target.id!=='generateForm')return;e.preventDefault();if(planState.busy)return;
+ let d=readPlanDraft(),{date,days,start,end}=d,goals=d.goals.trim();
+ planState.draft=d;
+ if(!goals||!date||start>=end){publishPlan('<p class="danger">Enter goals and a valid time window.</p>');return}
+ planState.busy=true;proposed=[];
+ $('generateForm').querySelector('fieldset').disabled=true;$('generateButton').disabled=true;$('generateButton').textContent='Generating…';
+ publishPlan('<p>Generating your timetable…</p>');
+ try{
+  if(!aiConfigured)await checkAI();
+  if(!aiConfigured)throw new Error(aiStatusText);
+  let dates=Array.from({length:days},(_,n)=>shift(date,n));
+  let existing=d.include?dates.flatMap(date=>data.events.filter(x=>occurs(x,date)).map(x=>({name:x.name,kind:x.kind,date,...busyWindow(x,date)}))):[];
+  let r=await dayflowApi('/api/plan',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({goals,date,days,start,end,existing})});
+  let result=await r.json();if(!r.ok)throw new Error(result.error||'Generation failed.');
+  proposed=(result.events||[]).filter(x=>x&&typeof x.name==='string'&&x.name.trim()&&dates.includes(x.date)&&/^([01]\d|2[0-3]):[0-5]\d$/.test(x.start)&&/^([01]\d|2[0-3]):[0-5]\d$/.test(x.end)&&x.start>=start&&x.end<=end&&x.start<x.end&&Object.hasOwn(colors,x.kind)).map(x=>({...x,name:x.name.slice(0,80)}));
+  publishPlan('<div class="result"><b>Review proposal</b><p>'+esc(result.summary||'')+'</p>'+
+   (result.skipped?'<p class="notice">'+Number(result.skipped)+' invalid or overlapping suggestions were skipped.</p>':'')+
+   proposed.map((x,n)=>'<label class="task"><input type="checkbox" data-proposal="'+n+'" checked><span><b>'+esc(x.name)+'</b><br>'+esc(fmt(x.date))+' · '+x.start+' – '+x.end+'<br><small>'+esc(x.reason||'')+'</small></span></label>').join('')+
+   (proposed.length?'<button class="smallbtn" id="applyPlan">Add selected events</button>':'<p>No valid events were returned.</p>')+'</div>');
+ }catch(error){publishPlan('<p class="danger">'+esc(error.message||'Generation failed.')+'</p>')}
+ finally{
+  planState.busy=false;
+  if(tab==='Planner'&&$('generateForm')){
+   $('generateForm').querySelector('fieldset').disabled=false;
+   $('generateButton').disabled=false;$('generateButton').textContent='Generate timetable';
+  }
+ }
+});
+document.addEventListener('click',e=>{
+ if(!e.target.closest('#applyPlan'))return;
+ let out=$('planResult'),chosen=Array.from(out.querySelectorAll('[data-proposal]:checked')).map(el=>proposed[Number(el.dataset.proposal)]).filter(Boolean),added=0,skipped=0;
+ for(let x of chosen){
+  if(data.events.some(y=>occurs(y,x.date)&&x.start<busyWindow(y,x.date).end&&x.end>busyWindow(y,x.date).start)){skipped++;continue}
+  data.events.push({id:uid(),name:x.name,kind:x.kind,date:x.date,start:x.start,end:x.end,repeat:'none'});added++;
+ }
+ save();proposed=[];publishPlan('<p class="result">Added '+added+' events. Skipped '+skipped+' overlapping events.</p>');
+});
+function commute(){let c=events().filter(e=>e.kind==='Commute');return '<section class="card travel"><div class="caption">Travel</div><h2 style="margin:6px 0">Commute</h2>'+(c.length?c.map(e=>'<div class="muted" style="padding:5px 0"><b>'+esc(e.name)+'</b><br>'+e.start+' – '+e.end+'</div>').join(''):'<p class="muted">No journeys scheduled.</p>')+'<button class="smallbtn" data-tab="Journeys">Plan a journey</button><div class="notice" style="margin-top:10px">Travel times are entered manually.</div></section>'}
+function journeyEventForm(){return '<section class="card"><div class="caption">Travel planner</div><h2>Plan a journey</h2><p class="muted">Enter your route and estimated duration to add the trip directly to your timetable.</p><form id="journeyForm"><div class="field"><label for="from">From</label><input id="from" required maxlength="80" placeholder="Home"></div><div class="field"><label for="to">To</label><input id="to" required maxlength="80" placeholder="School"></div><div class="field"><label for="mode">Travel mode</label><select id="mode"><option>Walk</option><option>Bus</option><option>Train</option><option>Cycle</option><option>Car</option></select></div><div class="row"><div class="field" style="flex:1"><label for="tripDate">Date</label><input type="date" id="tripDate" required value="'+day+'"></div><div class="field" style="flex:1"><label for="tripTime">Arrival by</label><input type="time" id="tripTime" required value="08:30"></div></div><div class="row"><div class="field" style="flex:1"><label for="duration">Travel minutes</label><input type="number" id="duration" min="1" max="720" value="30" required></div><div class="field" style="flex:1"><label for="buffer">Extra minutes</label><input type="number" id="buffer" min="0" max="120" value="10" required></div></div><button class="primary">Calculate departure</button></form><div id="tripResult" aria-live="polite"></div><p class="notice">Enter your own travel estimate.</p></section>'}
+function journeys(){
+  return '<section class="card"><div class="caption">Route planner</div><h2>Get directions</h2><p class="muted">Find a route and see the steps inside Dayflow.</p><form id="routeForm"><div class="field"><label for="routeFrom">Starting place</label><input id="routeFrom" required maxlength="200" placeholder="Address or station"></div><div class="field"><label for="routeTo">Destination</label><input id="routeTo" required maxlength="200" placeholder="Address or school"></div><div class="field"><label for="routeMode">Travel by</label><select id="routeMode"><option value="TRANSIT">Public transport</option><option value="WALK">Walking</option><option value="BICYCLE">Cycling</option><option value="DRIVE">Driving</option></select></div><div class="row"><div class="field" style="flex:1"><label for="routeTime">Travel time (optional)</label><input type="datetime-local" id="routeTime"></div><div class="field" style="flex:1"><label for="routeWhen">Time means</label><select id="routeWhen"><option value="depart">Leave at</option><option value="arrive">Arrive by (transit)</option></select></div></div><button class="primary" id="routeButton">Get directions</button></form><p class="notice">Searching sends the places and travel time to Google Maps.</p><p id="journeyStatus" class="notice" role="status">Checking directions connection…</p><div id="routeResults" aria-live="polite"></div></section><details style="margin-top:16px"><summary>Optional manual journey reminder</summary>'+journeyEventForm()+'</details>';
+}
+async function checkJourneySetup(){
+ let out=$('journeyStatus');if(!out)return;
+ if(location.protocol==='file:'){out.textContent='Open Dayflow through its server to use directions.';return}
+ try{
+  let response=await dayflowApi('/api/status');if(!response.ok)throw new Error();
+  let status=await response.json();
+  if(!Object.hasOwn(status,'journeysConfigured'))out.textContent='Your Dayflow server is an older version. Stop it and start it again to enable the latest directions feature.';
+  else if(!status.journeysConfigured)out.textContent='Google Routes is not connected to this Dayflow server yet. A Maps Demo Key or Routes API access is needed.';
+  else out.textContent='Google Routes is configured. Enter two places to search.';
+ }catch{out.textContent='Cannot reach the Dayflow server. Start it and try again.'}
+}
+function routeVisual(steps,origin,destination){
+ const palette=['#356b9a','#7955a1','#a34c38','#28735c','#8b5d26'];
+ const lineColor=name=>palette[Array.from(name||'Transit').reduce((n,c)=>n+c.charCodeAt(0),0)%palette.length];
+ let groups=[];
+ for(let step of steps||[]){
+  if(step.line||step.mode==='TRANSIT'){
+   groups.push({type:'transit',step});continue;
+  }
+  let type=step.mode||'WALK',last=groups.at(-1);
+  if(last?.type===type){last.distance+=step.distanceMeters||0;}
+  else groups.push({type,distance:step.distanceMeters||0});
+ }
+ let node=(title,sub='',cls='',color='')=>'<div class="routeNode '+cls+'"'+(color?' style="--line:'+color+'"':'')+'><b>'+esc(title)+'</b>'+(sub?'<div class="muted">'+esc(sub)+'</div>':'')+'</div>';
+ let content=node(origin||'Starting point','Start','endpoint');
+ for(let g of groups){
+  if(g.type!=='transit'){
+   let name=({WALK:'Walk',DRIVE:'Drive',BICYCLE:'Cycle'})[g.type]||'Travel';
+   content+=node(name,g.distance?Math.round(g.distance)+' m':'',g.type==='WALK'?'walk':'');continue;
+  }
+  let x=g.step,c=lineColor(x.line);
+  let vehicle=({BUS:'Bus',INTERCITY_BUS:'Bus',TROLLEYBUS:'Bus',SUBWAY:'Underground',HEAVY_RAIL:'Train',COMMUTER_TRAIN:'Train',RAIL:'Train',TRAM:'Tram',LIGHT_RAIL:'Tram'})[x.vehicle]||'Service';
+  let label=x.line?vehicle+' '+x.line:'Public transport';
+  if(x.from)content+=node(x.from,x.departure?'Depart '+x.departure:'','',c);
+  content+='<div class="routeLeg" style="--line:'+c+'"><strong>'+esc(label)+'</strong>'+
+   (x.headsign?'<p>Towards '+esc(x.headsign)+'</p>':'')+
+   (x.to?'<p>Get off at <b>'+esc(x.to)+'</b>'+(x.arrival?' · '+esc(x.arrival):'')+'</p>':'')+'</div>';
+ }
+ content+=node(destination||'Destination','Finish','endpoint last');
+ return '<div class="routeVisual" aria-label="Visual journey diagram"><div class="caption">Journey diagram</div><div class="routeTrack">'+content+'</div><p class="notice">Schematic view of your journey. Stops are shown in travel order.</p></div>';
+}
+document.addEventListener('submit',async e=>{
+  if(e.target.id!=='routeForm')return;
+  e.preventDefault();
+  let out=$('routeResults'),button=$('routeButton'),mode=$('routeMode').value,rawTime=$('routeTime').value;
+  let origin=$('routeFrom').value.trim(),destination=$('routeTo').value.trim();
+  if(location.protocol==='file:'){out.innerHTML='<p class="danger">Directions need a connected Dayflow server.</p>';return}
+  let time;try{time=rawTime?new Date(rawTime).toISOString():undefined}catch{out.innerHTML='<p class="danger">Choose a valid travel date and time.</p>';return}
+  button.disabled=true;out.textContent='Finding routes…';
+  try{
+    let response=await dayflowApi('/api/journey',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({origin,destination,mode,time,timeType:$('routeWhen').value})});
+    if(response.status===404)throw new Error('The running Dayflow server is out of date. Stop it and start it again, then refresh this page.');
+    let result;
+    try{result=await response.json()}catch{throw new Error('Dayflow could not read the directions response. Restart the server and try again.')}
+    if(!response.ok)throw new Error(result.error||'Directions are unavailable.');
+    if(!result.routes?.length){out.innerHTML='<p>No route was found for these places and travel mode.</p>';return}
+    out.innerHTML=result.routes.map((r,i)=>{
+      let minutes=Math.ceil(parseFloat(r.duration||'0')/60),km=(r.distanceMeters/1000).toFixed(1);
+      let steps=r.steps.map(step=>{
+        let title=step.line?'Take '+step.line+(step.headsign?' towards '+step.headsign:''):step.instruction||step.mode;
+        let details=step.line?[step.from,step.departure,step.to,step.arrival].filter(Boolean).join(' · '):step.distanceMeters?step.distanceMeters+' m':'';
+        return '<li style="padding:8px 0"><b>'+esc(title)+'</b>'+(details?'<div class="muted">'+esc(details)+'</div>':'')+'</li>';
+      }).join('');
+      return '<details class="result" '+(i===0?'open':'')+'><summary><b>Route '+(i+1)+' · '+minutes+' min · '+km+' km</b></summary>'+routeVisual(r.steps,origin,destination)+'<details class="routeInstructions"><summary>Turn-by-turn steps</summary><ol>'+steps+'</ol></details>'+
+        (r.warnings||[]).map(w=>'<p class="notice">'+esc(w)+'</p>').join('')+
+        '<div translate="no" style="font-size:14px;color:#5e5e5e;letter-spacing:normal">Google Maps</div></details>';
+    }).join('');
+  }catch(error){
+    out.innerHTML='<p class="danger">'+esc(error.message||'Directions are unavailable.')+'</p>'+
+      (rawTime?'<button type="button" class="smallbtn" id="retryJourneyNow">Try without a time</button>':'');
+    $('retryJourneyNow')?.addEventListener('click',()=>{$('routeTime').value='';$('routeForm').requestSubmit()});
+  }finally{button.disabled=false}
+});
+function weekStrip(){let d=parse(day),offset=(d.getDay()+6)%7,first=shift(day,-offset);return '<div class="weekStrip">'+Array.from({length:7},(_,i)=>{let k=shift(first,i),dt=parse(k),has=data.events.some(e=>occurs(e,k));return '<button class="weekDay '+(k===day?'selected':'')+'" data-day="'+k+'" aria-label="'+esc(fmt(k))+'"><span>'+dt.toLocaleDateString(undefined,{weekday:'short'})+'</span><strong>'+dt.getDate()+'</strong><span class="dot" style="opacity:'+(has?1:0)+'"></span></button>'}).join('')+'</div>'}
+function focusCard(){return '<section class="card focusCard"><div class="caption">Focus session</div><div class="timer" id="timerDisplay">'+timerText()+'</div><div class="muted">A quiet 25-minute study session.</div><div class="quick"><button class="smallbtn" id="timerToggle">'+(running?'Pause':remaining===1500?'Start focus':'Resume')+'</button><button class="light" id="timerReset">Reset</button></div></section>'}
+function dashboard(){let es=events(),ts=tasks(),done=ts.filter(t=>t.done).length,pct=ts.length?Math.round(done/ts.length*100):0;return '<section class="hero"><div class="caption">'+esc(data.profileName?'Hello, '+data.profileName:'Your personal dashboard')+'</div><h1>Day overview</h1><p>'+esc(fmt(day))+' · '+(pct===100&&ts.length?'All tasks complete. Great work!':'Make space for what matters today.')+'</p><div class="progressWrap"><div class="progressLabel"><span>Daily task progress</span><span>'+done+' of '+ts.length+' · '+pct+'%</span></div><div class="progressTrack"><div class="progressFill" style="width:'+pct+'%"></div></div></div><div class="quick"><button data-add>＋ Schedule</button><button id="quickTask">☑ Add task</button></div></section>'+weekStrip()+'<div class="grid">'+timeline()+'<div class="stack">'+taskcard()+focusCard()+assistant()+commute()+'</div></div>'}
+let remaining=1500,running=false,deadline=0;
+function timerText(){return String(Math.floor(remaining/60)).padStart(2,'0')+':'+String(remaining%60).padStart(2,'0')}
+setInterval(()=>{if(!running)return;remaining=Math.max(0,Math.ceil((deadline-Date.now())/1000));if($('timerDisplay'))$('timerDisplay').textContent=timerText();if(!remaining){running=false;if($('timerToggle'))$('timerToggle').textContent='Start focus';}},250);
+function backupPanel(){
+ return '<section class="card" style="margin-top:16px"><div class="caption">Your saved planner</div><h2>Move your Dayflow data</h2><p class="muted">Download a backup of your events, tasks and profile. Import it into another Dayflow window to bring them across.</p><div class="controls"><button class="light" id="exportPlanner">Download backup</button><label class="light" style="cursor:pointer">Import backup<input type="file" id="importPlanner" accept=".json,application/json" hidden></label></div><p class="notice" id="backupStatus" role="status"></p></section>';
+}
+document.addEventListener('click',e=>{
+ if(!e.target.closest('#exportPlanner'))return;
+ let blob=new Blob([JSON.stringify({format:'dayflow-backup-v1',data},null,2)],{type:'application/json'});
+ let url=URL.createObjectURL(blob),link=document.createElement('a');
+ link.href=url;link.download='dayflow-backup.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),30000);
+ if($('backupStatus'))$('backupStatus').textContent='Backup downloaded.';
+});
+document.addEventListener('change',async e=>{
+ if(e.target.id!=='importPlanner')return;
+ let file=e.target.files[0],out=$('backupStatus');if(!file||!out)return;
+ try{
+  if(file.size>5000000)throw new Error('Choose a backup under 5 MB.');
+  let backup=JSON.parse(await file.text()),incoming=backup.data;
+  if(backup.format!=='dayflow-backup-v1'||!Array.isArray(incoming?.events)||!Array.isArray(incoming?.tasks))
+   throw new Error('Choose a Dayflow backup file.');
+  let merge=(current,added)=>[...new Map([...current,...added].filter(x=>x&&typeof x.id==='string').map(x=>[x.id,x])).values()];
+  data={...data,...incoming,events:merge(data.events,incoming.events),tasks:merge(data.tasks,incoming.tasks)};
+  save();render();if($('backupStatus'))$('backupStatus').textContent='Backup imported. Your events and tasks are ready.';
+ }catch(error){out.textContent=error.message||'Could not import this backup.'}
+ e.target.value='';
+});
+function connections(){return '<section class="card"><div class="caption">Integrations</div><h2>Connections</h2><p class="muted">These services are planned for the full app. This prototype does not access your accounts or location.</p>'+['Gmail / personal email','School email and calendar','Meetings and calendar events','Live travel updates','AI planning service'].map(n=>'<div class="integration"><b>'+n+'</b><span class="badge">Not connected</span></div>').join('')+'<p class="notice">Add events manually using Add event. Account access requires a future sign-in integration and may depend on school administrator approval.</p></section>'}
+let widgetSize='medium',widgetTheme='forest',widgetContent='Schedule';
+function widget(){let es=events(),ts=tasks();let controls=(arr,current,attr)=>arr.map(x=>'<button class="light" data-'+attr+'="'+x+'" aria-pressed="'+(x===current)+'">'+x+'</button>').join('');
+let items=widgetContent==='Tasks'?ts.map(t=>(t.done?'✓ ':'○ ')+t.name):widgetContent==='Commute'?es.filter(e=>e.kind==='Commute').map(e=>e.start+' · '+e.name):es.map(e=>e.start+' · '+e.name);
+return '<section class="card"><div class="caption">iPhone preview</div><h2>Customize your widget</h2><div class="field"><label>Size</label><div class="controls">'+controls(['small','medium','large'],widgetSize,'size')+'</div></div><div class="field"><label>Color</label><div class="controls">'+controls(['forest','lavender','sunrise'],widgetTheme,'theme')+'</div></div><div class="field"><label>Content</label><div class="controls">'+controls(['Schedule','Tasks','Commute'],widgetContent,'content')+'</div></div><div class="previewArea"><div class="previewWidget '+widgetSize+' '+widgetTheme+'"><div class="caption">◷ Dayflow · '+parse(day).toLocaleDateString(undefined,{weekday:'short'})+'</div><strong>'+esc(widgetContent)+'</strong>'+(items.length?items.slice(0,widgetSize==='small'?1:widgetSize==='medium'?2:6).map(x=>'<div class="previewLine">'+esc(x)+'</div>').join(''):'<div class="previewLine">Nothing scheduled</div>')+'</div></div><p class="notice">Interactive preview for the selected day. A native iOS widget still requires an iOS app.</p></section>'}
+function updateEventTimes(){
+ let all=$('allDay').checked;$('eventTimes').classList.toggle('hidden',all);
+ $('start').required=$('end').required=!all;
+ $('start').disabled=$('end').disabled=all;
+}
+$('allDay').onchange=updateEventTimes;
+let editorStartDate='';
+$('eventDate').onchange=()=>{
+ let next=$('eventDate').value,end=$('endDate').value;
+ if(!next)return;
+ let span=editorStartDate&&end?Math.max(0,Math.round((parse(end)-parse(editorStartDate))/86400000)):0;
+ $('endDate').value=shift(next,span);editorStartDate=next;
+};
+function openEditor(id){
+ editing=id||null;let e=data.events.find(x=>x.id===id);
+ $('modalTitle').textContent=e?'Edit event':'Add event';$('name').value=e?.name||'';
+ $('kind').value=e?.kind||'Personal';$('eventDate').value=e?.date||day;
+ $('endDate').value=e?.endDate||e?.date||day;editorStartDate=$('eventDate').value;$('allDay').checked=!!e?.allDay;
+ $('start').value=e?.start||'09:00';$('end').value=e?.end||'10:00';
+ $('repeat').value=e?.repeat||'none';$('eventLocation').value=e?.location||'';
+ $('eventNotes').value=e?.notes||'';updateEventTimes();
+ $('remove').classList.toggle('hidden',!e);$('error').textContent='';
+ $('overlay').classList.remove('hidden');$('name').focus();
+}
+function closeEditor(){$('overlay').classList.add('hidden');editing=null}
+$('form').onsubmit=e=>{
+ e.preventDefault();let date=$('eventDate').value,endDate=$('endDate').value,allDay=$('allDay').checked;
+ if(endDate<date){$('error').textContent='End date must be on or after the start date.';return}
+ if(!allDay&&endDate===date&&$('end').value<=$('start').value){$('error').textContent='End time must be after start time.';return}
+ let item={...data.events.find(x=>x.id===editing),id:editing||uid(),name:$('name').value.trim(),kind:$('kind').value,date,endDate,allDay,start:allDay?'00:00':$('start').value,end:allDay?'23:59':$('end').value,repeat:$('repeat').value,location:$('eventLocation').value.trim(),notes:$('eventNotes').value.trim()};
+ if(!item.name){$('error').textContent='Enter an event title.';return}
+ if(editing)data.events=data.events.map(x=>x.id===editing?item:x);else data.events.push(item);
+ day=item.date;save();closeEditor();render();
+};
+document.addEventListener('click',e=>{let b=e.target.closest('[data-month]');if(b)moveMonth(Number(b.dataset.month))});
+$('remove').onclick=()=>{data.events=data.events.filter(e=>e.id!==editing);save();closeEditor();render()};
+$('close').onclick=$('cancel').onclick=closeEditor;$('add').onclick=()=>openEditor();$('prev').onclick=()=>{day=shift(day,-1);render()};$('next').onclick=()=>{day=shift(day,1);render()};$('today').onclick=()=>{day=now();render()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeEditor()});
+document.addEventListener('click',e=>{let b=e.target.closest('button');if(!b)return;if(b.dataset.mark){data.brand.mark=b.dataset.mark;save();render()}if(b.id==='clearChat'&&!chatBusy){messages=[];attachments=[];chatDraft='';chatError='';render()}if(b.id==='globalAI'){tab='Assistant';render();$('chatInput').focus()}if(b.dataset.size){widgetSize=b.dataset.size;render()}if(b.dataset.theme){widgetTheme=b.dataset.theme;render()}if(b.dataset.content){widgetContent=b.dataset.content;render()}if(b.dataset.day){day=b.dataset.day;render()}if(b.id==='quickTask'){tab='Tasks';render();$('taskName').focus()}if(b.id==='timerToggle'){if(running){running=false}else{if(!remaining)remaining=1500;deadline=Date.now()+remaining*1000;running=true}render()}if(b.id==='timerReset'){running=false;remaining=1500;render()}if(b.dataset.tab){tab=b.dataset.tab;render()}if(b.dataset.edit)openEditor(b.dataset.edit);if(b.hasAttribute('data-add'))openEditor();if(b.dataset.deleteTask){data.tasks=data.tasks.filter(t=>t.id!==b.dataset.deleteTask);save();render()}if(b.id==='suggest')suggest()});
+document.addEventListener('change',e=>{if(e.target.dataset.task){let t=data.tasks.find(t=>t.id===e.target.dataset.task);if(t){t.done=e.target.checked;save();render()}}});
+document.addEventListener('submit',e=>{if(e.target.id==='taskForm'){e.preventDefault();let name=$('taskName').value.trim();if(name){data.tasks.push({id:uid(),name,done:false,date:day});save();render()}}});
+const mins=s=>Number(s.slice(0,2))*60+Number(s.slice(3));const clock=n=>String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');
+function suggest(){
+let out=$('advice');if(!out)return;let suggestions=[],conflicts=0,first=$('planStart')?.value||day,length=Number($('planLength')?.value||30);
+for(let i=0;i<7;i++){let d=shift(first,i),es=data.events.filter(e=>occurs(e,d)).map(e=>busyWindow(e,d)).sort((a,b)=>a.start.localeCompare(b.start));
+for(let j=0;j<es.length;j++)for(let k=j+1;k<es.length;k++)if(mins(es[j].start)<mins(es[k].end)&&mins(es[k].start)<mins(es[j].end))conflicts++;
+for(let m=16*60;m+length<=21*60;m+=15){if(!es.some(e=>m<mins(e.end)&&m+length>mins(e.start))){suggestions.push({d,start:clock(m),end:clock(m+length)});break}}
+}
+out.innerHTML='<p class="notice">'+conflicts+' overlapping event pairs across the next 7 days.</p>'+suggestions.map((x,i)=>'<div class="result"><b>'+esc(fmt(x.d))+'</b><p>'+x.start+' – '+x.end+' · '+length+' min</p><button class="smallbtn" data-slot="'+i+'">Add study session</button></div>').join('')+(suggestions.length?'':'<p>No free slots found between 16:00 and 21:00.</p>');
+out.querySelectorAll('[data-slot]').forEach(b=>b.onclick=()=>{let x=suggestions[Number(b.dataset.slot)];if(data.events.some(e=>occurs(e,x.d)&&mins(x.start)<mins(busyWindow(e,x.d).end)&&mins(x.end)>mins(busyWindow(e,x.d).start))){suggest();return}data.events.push({id:uid(),name:'Focused revision',kind:'Revision',date:x.d,start:x.start,end:x.end,repeat:'none'});save();day=x.d;render();if($('advice'))suggest()});
+}
+document.addEventListener('submit',e=>{if(e.target.id!=='journeyForm')return;e.preventDefault();
+let from=$('from').value.trim(),to=$('to').value.trim(),mode=$('mode').value,d=$('tripDate').value,arrival=mins($('tripTime').value),total=Number($('duration').value)+Number($('buffer').value),start=arrival-total,out=$('tripResult');
+if(!from||!to)return;
+if(start<0){out.innerHTML='<p class="danger">Departure falls on the previous day. Choose a later arrival.</p>';return}
+let end=clock(arrival),begin=clock(start),overlap=data.events.some(x=>occurs(x,d)&&start<mins(busyWindow(x,d).end)&&arrival>mins(busyWindow(x,d).start));
+out.innerHTML='<div class="result"><b>'+esc(from)+' → '+esc(to)+'</b><p>Leave '+begin+' · Arrive '+end+' · '+total+' min including buffer</p>'+(overlap?'<p class="danger">This journey overlaps a scheduled event.</p>':'')+'<button class="smallbtn" id="saveTrip">Add to timetable</button></div>';
+$('saveTrip').onclick=()=>{data.events.push({id:uid(),name:mode+': '+from+' → '+to,kind:'Commute',date:d,start:begin,end,repeat:'none'});save();day=d;tab='Today';render()};
+});
+
+
+let aiConfigured=false,chatBusy=false,attachments=[],chatDraft='',chatError='',aiStatusText='Checking AI connection…';
+function refreshChat(){
+ if(tab!=='Assistant'||!$('chatForm'))return;
+ let panel=document.querySelector('.chatPanel');if(!panel)return;
+ panel.outerHTML=chat();let log=$('chatLog');if(log)log.scrollTop=log.scrollHeight;
+}
+document.addEventListener('input',e=>{if(e.target.id==='chatInput')chatDraft=e.target.value});
+document.addEventListener('click',e=>{if(e.target.closest('#retryAI'))checkAI()});
+function attachmentList(){
+  return attachments.map((f,i)=>'<div class="task"><span>'+esc(f.name)+'</span><button type="button" class="edit" data-remove-file="'+i+'" aria-label="Remove attachment">×</button></div>').join('');
+}
+function showAttachments(){if($('attachmentList'))$('attachmentList').innerHTML=attachmentList()}
+async function fileBase64(file){
+  let bytes=new Uint8Array(await file.arrayBuffer()),binary='';
+  for(let i=0;i<bytes.length;i+=8192)binary+=String.fromCharCode(...bytes.subarray(i,i+8192));
+  return btoa(binary);
+}
+async function prepareAttachments(files){
+  let images=[],texts=[];
+  for(let f of files){
+    let ext=f.name.split('.').pop().toLowerCase();
+    if(['png','jpg','jpeg','webp'].includes(ext)){images.push(await fileBase64(f));continue}
+    let text;
+    if(['pdf','docx'].includes(ext)){
+      let r=await dayflowApi('/api/extract',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:f.name,data:await fileBase64(f)})});
+      let result=await r.json();if(!r.ok)throw new Error(result.error||'Could not read the file.');
+      text=result.text+(result.truncated?'\n[Document shortened to first 6,000 characters.]':'');
+    }else{text=(await f.text()).slice(0,6000)}
+    if(!text.trim())throw new Error('No readable text in '+f.name+'. Try uploading a picture of the page.');
+    texts.push('File: '+f.name+'\n'+text);
+  }
+  return {images,texts};
+}
+document.addEventListener('change',e=>{
+  if(e.target.id!=='chatFiles')return;
+  for(let f of e.target.files){
+    if(attachments.length>=3){alert('You can attach up to 3 files.');break}
+    if(f.size>3*1024*1024){alert(f.name+' is too large. Maximum size is 3 MB.');continue}
+    if(!/\.(png|jpe?g|webp|txt|md|csv|json|pdf|docx)$/i.test(f.name)){alert('Unsupported file type.');continue}
+    attachments.push(f);
+  }
+  e.target.value='';showAttachments();
+});
+document.addEventListener('click',e=>{
+  let b=e.target.closest('[data-remove-file]');if(!b)return;
+  attachments.splice(Number(b.dataset.removeFile),1);showAttachments();
+});
+async function checkAI(){
+ if(location.protocol==='file:'){aiConfigured=false;aiStatusText='Open Dayflow through its server to use AI.';if($('aiStatus'))$('aiStatus').textContent=aiStatusText;return}
+ try{
+  let r=await dayflowApi('/api/status');if(!r.ok)throw new Error();
+  let v=await r.json();aiConfigured=Boolean(v.configured);
+  aiStatusText=aiConfigured?'AI connected.':v.provider==='openai'?'AI needs a connected Dayflow service.':'AI needs a connected Dayflow service.';
+ }catch{aiConfigured=false;aiStatusText='Cannot reach the Dayflow server. Start it and check again.'}
+ if($('aiStatus'))$('aiStatus').textContent=aiStatusText;
+}
+document.addEventListener('submit',async e=>{
+ if(e.target.id!=='chatForm')return;e.preventDefault();if(chatBusy)return;
+ let text=$('chatInput').value.trim(),files=attachments.slice();if(!text&&!files.length)return;
+ chatDraft=text;chatError='';chatBusy=true;let pending=false;
+ try{
+  if(!aiConfigured)await checkAI();
+  if(!aiConfigured)throw new Error(aiStatusText);
+  refreshChat();
+  let {images,texts}=await prepareAttachments(files);
+  let prompt=text||'Please explain the attached files.';
+  messages.push({role:'user',text:prompt,files:files.map(f=>f.name),images,documentText:texts.join('\n\n')});pending=true;
+  refreshChat();
+  let recent=messages.filter(m=>m.role==='user'||m.role==='assistant').slice(-12);
+  let lastImage=recent.findLastIndex(m=>m.images?.length);
+  let history=recent.map((m,i)=>({role:m.role,content:m.text+(m.documentText?'\n\nAttached document content:\n'+m.documentText:''),...(i===lastImage?{images:m.images}:{})}));
+  let response=await dayflowApi('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:history})});
+  let result=await response.json();if(!response.ok)throw new Error(result.error||'Unable to get an answer.');
+  if(typeof result.answer!=='string'||!result.answer.trim())throw new Error('The AI returned no answer. Please try again.');
+  messages.push({role:'assistant',text:finalAnswer(result.answer)});chatDraft='';attachments=[];
+ }catch(error){
+  if(pending)messages.pop();
+  chatError=error.message||'Unable to get an answer. Please try again.';
+ }finally{
+  chatBusy=false;refreshChat();
+  if(tab==='Assistant')$('chatInput')?.focus();
+ }
+});
+
+document.addEventListener('change',e=>{let id=e.target.id;if(id==='brandColor'||id==='brandInk'){data.brand[id==='brandColor'?'color':'ink']=e.target.value;save();render()}if(id==='brandUpload'){let f=e.target.files[0];if(!f)return;if(!['image/png','image/jpeg','image/webp'].includes(f.type)||f.size>500000){alert('Choose a PNG, JPEG or WebP under 500 KB.');return}let reader=new FileReader();reader.onload=()=>{data.brand.image=reader.result;data.brand.mark='Upload';save();render()};reader.readAsDataURL(f)}});
+render();checkAI();
+if(!data.profileSeen)showProfile();
+if(typeof navigator!=='undefined'&&'serviceWorker' in navigator&&location.protocol!=='file:'){
+  navigator.serviceWorker.register('./dayflow-sw.js').catch(()=>{});
+}
+</script></body></html>

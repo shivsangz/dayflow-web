@@ -1,0 +1,26 @@
+.mobileNav,.mobileMore{display:none}
+@media(max-width:700px){
+  body{font-size:15px}
+  .shell{display:block;min-height:100dvh}
+  .side{padding:12px 16px;display:block}
+  .side>div:nth-child(2),.sidebottom{display:none}
+  .brand{font-size:22px}.logo{width:34px;height:34px}
+  .main{padding:16px 12px calc(85px + env(safe-area-inset-bottom));margin:0}
+  .top{margin-bottom:15px;gap:10px}.datebar{gap:5px;flex-wrap:wrap}
+  .datebar b{font-size:13px}.top .primary{padding:10px 12px}
+  .grid{grid-template-columns:1fr;gap:12px}.stack{gap:12px}
+  .hero{padding:20px;margin-bottom:14px}.hero h1{font-size:34px}
+  .hero p{max-width:100%;font-size:14px}.card{padding:16px;border-radius:17px}
+  .weekStrip{gap:4px;margin-bottom:14px}.weekDay{padding:8px 2px;font-size:11px}.weekDay strong{font-size:16px}
+  .event{grid-template-columns:44px minmax(0,1fr);gap:7px;min-height:65px}
+  .eventbody{padding:9px}.time{font-size:11px}
+  .row,.field,.field input,.field select{min-width:0}
+  input,select,textarea{font-size:16px}
+  .mobileNav{position:fixed;z-index:4;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(5,1fr);background:#fff;border-top:1px solid #dce3d9;padding:6px 4px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -3px 15px #203b3012}
+  .mobileNav button{border:0;background:transparent;color:#52675a;display:grid;justify-items:center;gap:2px;padding:5px 2px;font-size:10px;border-radius:10px;font-weight:650}
+  .mobileNav button.active{background:#e4efd9;color:#254c38}.mobileNav .icon{font-size:20px}
+  .mobileMore.open{display:grid;position:fixed;z-index:4;bottom:calc(66px + env(safe-area-inset-bottom));left:10px;right:10px;background:white;border:1px solid #dce3d9;border-radius:18px;padding:10px;gap:4px;box-shadow:0 5px 25px #203b3030;grid-template-columns:repeat(2,1fr)}
+  .mobileMore button{border:0;background:#f1f5ee;border-radius:10px;padding:12px;text-align:left;color:#254c38}
+  .fab{display:none}.overlay{padding:10px 10px calc(10px + env(safe-area-inset-bottom))}
+  .bubble{max-width:95%}.chatLog{max-height:52dvh}
+}
